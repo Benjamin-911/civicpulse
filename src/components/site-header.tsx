@@ -32,8 +32,8 @@ function PulseMark() {
 export function SiteHeader({ current }: { current?: string }) {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg/95">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-2.5">
+      <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6 lg:px-8">
+        <Link href="/" className="flex shrink-0 items-center gap-2.5">
           <PulseMark />
           <span className="flex flex-col leading-none">
             <span className="text-[17px] font-semibold tracking-tight text-ink">
@@ -47,7 +47,7 @@ export function SiteHeader({ current }: { current?: string }) {
 
         <nav
           aria-label="Main"
-          className="-mx-1 flex items-center gap-0.5 overflow-x-auto"
+          className="-mx-1 flex items-center gap-0.5 overflow-x-auto pb-0.5 sm:mx-0 sm:pb-0"
         >
           {NAV.map((item) => {
             const active = current === item.href;
@@ -56,7 +56,7 @@ export function SiteHeader({ current }: { current?: string }) {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`whitespace-nowrap rounded-full px-3 py-2 text-[13px] font-semibold transition-colors ${
+                className={`whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-semibold transition-colors sm:px-3 ${
                   active
                     ? "bg-primary-soft text-primary"
                     : "text-ink-soft hover:bg-surface-2 hover:text-primary"

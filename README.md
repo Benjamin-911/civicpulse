@@ -87,7 +87,7 @@ set.
 Useful commands:
 
 ```bash
-npm test        # 22 pure-logic and agent checks, no network
+npm test        # 24 pure-logic and agent checks, no network
 npm run lint    # ESLint
 npm run typecheck
 npm run build

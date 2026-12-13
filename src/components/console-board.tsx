@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { PublicReport, PublicTrace } from "@/lib/public";
 import type { ReportStatus } from "@/lib/types";
 import { formatDue, formatRelative, isPastDue } from "@/lib/format";
-import { AGENT_LABELS } from "@/lib/labels";
+import { AGENT_LABELS, CATEGORY_LABELS } from "@/lib/labels";
 import { AgentTrace } from "./agent-trace";
 import {
   CategoryBadge,
@@ -337,7 +337,7 @@ export function ConsoleBoard({
                     {report.summary ?? report.text}
                   </p>
                   <p className="mt-1 text-[10px] uppercase tracking-[0.08em] text-muted">
-                    {report.neighborhood} · {report.category} ·{" "}
+                    {report.neighborhood} · {CATEGORY_LABELS[report.category]} ·{" "}
                     {formatRelative(report.createdAt)}
                   </p>
                 </button>

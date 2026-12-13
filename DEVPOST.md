@@ -135,7 +135,7 @@ output of the code being judged.
   agency console and a dashboard, all reading the same three tables.
 - A demo that runs with **zero API keys** and still routes, links duplicates,
   rejects spam and asks for missing detail.
-- 22 pure-logic and agent checks (`npm test`), plus TypeScript, ESLint and a
+- 24 pure-logic and agent checks (`npm test`), plus TypeScript, ESLint and a
   production build in `npm run verify`.
 - No contact PII or internal IDs in any browser-facing response — verified
   against the rendered pages, not just the types.
@@ -238,7 +238,7 @@ in progress, then resolved.
 **Screen:** public case page.
 
 > "It is built for a cheap Android on a slow connection: no account, no app
-> install, no webfonts, no images. Twenty-two logic tests, a strict typecheck and
+> install, no webfonts, no images. Twenty-four logic tests, a strict typecheck and
 > a production build all pass. Next is Krio intake and real agency integrations."
 
 ### 2:45–3:00 — Close

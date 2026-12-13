@@ -142,8 +142,12 @@ const CATEGORY_KEYWORDS: Record<Category, Array<[string, number]>> = {
     ["waste", 2],
     ["bin", 2],
     ["litter", 2],
-    ["drain", 2],
+    ["drain", 3],
+    ["drainage", 3],
+    ["open drain", 3],
     ["blocked drain", 3],
+    ["sewer", 3],
+    ["dirty water", 2],
     ["overflow", 2],
   ],
   electricity: [
@@ -222,6 +226,10 @@ export function inferCategory(
   }
 
   return bestScore === 0 ? fallback : best;
+}
+
+export function categoryScore(text: string, category: Category): number {
+  return scoreCategory(text, category);
 }
 
 const CRITICAL_WORDS = [

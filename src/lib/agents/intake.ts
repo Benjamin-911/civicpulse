@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { NEIGHBORHOOD_NAMES } from "../neighborhoods";
 import {
+  categoryScore,
   inferCategory,
   inferNeighborhood,
   inferUrgency,
@@ -36,6 +37,7 @@ const SYSTEM = [
   "A summary is one sentence under 180 characters and contains no phone number or email.",
   "Critical urgency means immediate danger to life or safety. High means a serious service failure affecting many people.",
   "Ask a clarification only when the report has no usable place or no specific problem.",
+  "If the resident chose a category, keep it unless the text clearly belongs to another desk.",
 ].join(" ");
 
 function firstSentence(text: string): string {
@@ -45,7 +47,14 @@ function firstSentence(text: string): string {
 }
 
 function deterministic(report: Report): AgentResult<IntakeOutput> {
-  const category = inferCategory(report.text, report.category);
+  const inferred = inferCategory(report.text, report.category);
+  // A resident who picked a category is at the scene; keep their choice when
+  // the text supports it at all. The routing desk can still reassign later.
+  const requested =
+    report.category !== "other" && categoryScore(report.text, report.category) > 0
+      ? report.category
+      : null;
+  const category = requested ?? inferred;
   const neighborhood = inferNeighborhood(report.text, report.neighborhood);
   const urgency = inferUrgency(report.text);
   const redactedText = redactContact(report.text);
@@ -55,6 +64,7 @@ function deterministic(report: Report): AgentResult<IntakeOutput> {
       ? "Which street or landmark is closest to this?"
       : null;
   const confidence = redactedText.length >= 120 ? 0.72 : redactedText.length >= 70 ? 0.62 : 0.45;
+  const keptChoice = requested !== null && requested !== inferred;
 
   return {
     output: {
@@ -67,7 +77,9 @@ function deterministic(report: Report): AgentResult<IntakeOutput> {
       redactedText,
       confidence,
     },
-    reasoning: `Rules matched ${category} in ${neighborhood}; urgency set to ${urgency}.`,
+    reasoning: keptChoice
+      ? `Kept the resident's ${category} choice (the text also fits ${inferred}); ${neighborhood}, ${urgency} urgency.`
+      : `Rules matched ${category} in ${neighborhood}; urgency set to ${urgency}.`,
     confidence,
     model: "rules-v1",
     status: "fallback",

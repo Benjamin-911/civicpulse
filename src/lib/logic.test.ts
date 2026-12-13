@@ -30,6 +30,15 @@ test("category inference recognises each specialist desk", () => {
   assert.equal(inferCategory("A message with no civic words at all"), "other");
 });
 
+test("a blocked drain is waste, not a water supply fault", () => {
+  assert.equal(
+    inferCategory(
+      "The drain in front of the mosque has been blocked for three days and dirty water is standing next to the school gate.",
+    ),
+    "waste",
+  );
+});
+
 test("urgency detects danger, service failure and minor issues", () => {
   assert.equal(inferUrgency("Children are playing near a live wire"), "critical");
   assert.equal(inferUrgency("A burst pipe is flooding the junction"), "critical");

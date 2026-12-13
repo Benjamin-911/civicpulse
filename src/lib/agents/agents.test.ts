@@ -30,6 +30,17 @@ test("intake agent classifies and redacts in deterministic mode", async () => {
   assert.ok(result.reasoning.length > 10);
 });
 
+test("intake agent respects a resident's explicit category", async () => {
+  const report = makeReport({
+    text: "The drain in front of the mosque has been blocked for three days and dirty water is standing next to the school gate.",
+    category: "waste",
+    neighborhood: "Central",
+  });
+
+  const result = await runIntake(report, { demo: true });
+  assert.equal((result.output as IntakeOutput).category, "waste");
+});
+
 test("dedupe agent links near-identical cases", async () => {
   const now = new Date("2026-12-13T10:00:00.000Z");
   const candidate = makeReport({

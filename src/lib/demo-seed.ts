@@ -22,7 +22,7 @@ const CASES: SeedCase[] = [
     neighborhood: "Central",
     category: "water",
     contact: "+232 76 000 000",
-    hoursAgo: 92,
+    hoursAgo: 96,
     after: {
       status: "resolved",
       event: "Repaired by the water crew. The pipe was replaced and the tap is running again.",
@@ -33,7 +33,7 @@ const CASES: SeedCase[] = [
     text: "A burst pipe is flooding the junction near the Lumley market. Water has been running since morning and cars cannot pass. Please fix it.",
     neighborhood: "Lumley",
     category: "water",
-    hoursAgo: 70,
+    hoursAgo: 5,
     after: {
       status: "in_progress",
       event: "A crew has been assigned and is on the way to the junction.",
@@ -44,25 +44,25 @@ const CASES: SeedCase[] = [
     text: "A burst pipe is flooding the junction near the Lumley market. Water has been running since morning and cars cannot pass. I already reported this yesterday.",
     neighborhood: "Lumley",
     category: "water",
-    hoursAgo: 58,
+    hoursAgo: 3,
   },
   {
     text: "Garbage has not been collected in Kissy for more than a week. The bins near the mosque are overflowing and the smell is very bad.",
     neighborhood: "Kissy",
     category: "waste",
-    hoursAgo: 51,
+    hoursAgo: 20,
   },
   {
     text: "The streetlight at the corner of Wilkinson Road has been out for four nights. It is dark and unsafe for people walking home.",
     neighborhood: "Congo Town",
     category: "roads",
-    hoursAgo: 44,
+    hoursAgo: 12,
   },
   {
     text: "A transformer near the Wellington market is sparking and making a loud noise. Children are playing close to it.",
     neighborhood: "Wellington",
     category: "electricity",
-    hoursAgo: 30,
+    hoursAgo: 3,
   },
   {
     text: "There is no water in our compound at Hill Station for five days. We are buying water from a tanker and it is expensive.",
@@ -96,7 +96,7 @@ const CASES: SeedCase[] = [
     text: "BUY NOW!!! FREE MONEY!!! Click here to claim your lottery winner prize!!! Limited offer!!!",
     neighborhood: "Central",
     category: "other",
-    hoursAgo: 1,
+    hoursAgo: 26,
   },
 ];
 
