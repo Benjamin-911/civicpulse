@@ -1,1 +1,255 @@
 @import "tailwindcss";
+
+@theme {
+  /*
+   * System stacks on purpose: a cheap Android phone already has Roboto and
+   * Noto Serif installed, so this costs 0 bytes of font download and 0 render
+   * delay on a slow connection.
+   */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino,
+    Georgia, "Times New Roman", serif;
+
+  --color-bg: #f3efe6;
+  --color-surface: #fffdf7;
+  --color-surface-2: #faf5ea;
+  --color-ink: #15211d;
+  --color-ink-soft: #33443e;
+  --color-muted: #5d6b64;
+  --color-line: #dcd4c4;
+  --color-line-strong: #c6bba6;
+
+  --color-primary: #0d5a4a;
+  --color-primary-hover: #0a463a;
+  --color-primary-soft: #e2efe9;
+
+  --color-accent: #b95f2b;
+  --color-accent-soft: #f7e7da;
+
+  --color-ok: #2f6b4f;
+  --color-ok-soft: #e4f0e8;
+  --color-warn: #8a641c;
+  --color-warn-soft: #f6ecd5;
+  --color-bad: #9c3a31;
+  --color-bad-soft: #f7e3df;
+  --color-info: #2f5d7c;
+  --color-info-soft: #e3edf4;
+
+  --radius-card: 1.1rem;
+  --radius-control: 0.75rem;
+
+  --shadow-card: 0 1px 0 rgba(21, 33, 29, 0.04),
+    0 18px 40px -32px rgba(21, 33, 29, 0.55);
+  --shadow-float: 0 18px 50px -28px rgba(21, 33, 29, 0.55);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :where(a, button, input, textarea, select, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+
+  ::selection {
+    background: var(--color-primary);
+    color: #fff;
+  }
+}
+
+@layer components {
+  .card {
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: var(--radius-control);
+    padding: 0.7rem 1.1rem;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.1;
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      color 160ms ease,
+      transform 160ms ease;
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn-primary {
+    background: var(--color-primary);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background: var(--color-primary-hover);
+  }
+
+  .btn-primary:disabled {
+    cursor: not-allowed;
+    background: var(--color-line-strong);
+    color: var(--color-muted);
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--color-line-strong);
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+
+  .btn-ghost {
+    color: var(--color-primary);
+  }
+
+  .btn-ghost:hover {
+    background: var(--color-primary-soft);
+  }
+
+  .field {
+    width: 100%;
+    min-height: 46px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    padding: 0.7rem 0.85rem;
+    font-size: 16px;
+    color: var(--color-ink);
+  }
+
+  .field::placeholder {
+    color: var(--color-muted);
+  }
+
+  .field:focus {
+    border-color: var(--color-primary);
+  }
+
+  .label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-ink-soft);
+  }
+
+  .link-quiet {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--color-primary) 35%, transparent);
+    text-underline-offset: 4px;
+  }
+
+  .link-quiet:hover {
+    text-decoration-color: var(--color-primary);
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 50;
+    border-radius: 0.5rem;
+    background: var(--color-primary);
+    padding: 0.6rem 0.9rem;
+    color: #fff;
+    font-weight: 600;
+    transition: top 120ms ease;
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  .prose-civic h2 {
+    margin-top: 2.2rem;
+    font-size: 1.6rem;
+  }
+
+  .prose-civic h3 {
+    margin-top: 1.5rem;
+    font-size: 1.2rem;
+  }
+
+  .prose-civic p,
+  .prose-civic li {
+    color: var(--color-ink-soft);
+    line-height: 1.7;
+  }
+
+  .prose-civic ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+
+  .prose-civic code {
+    border-radius: 0.35rem;
+    background: var(--color-surface-2);
+    padding: 0.1rem 0.35rem;
+    font-size: 0.9em;
+  }
+}
+
+/* A faint civic map grid, drawn with CSS so it costs no image bytes. */
+.map-grid {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(21, 33, 29, 0.12) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+/* Respect a visitor who has asked the system for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
