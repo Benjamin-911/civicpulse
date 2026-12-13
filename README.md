@@ -12,7 +12,7 @@ appear live.
 Built for the [Zyrelyx Global AI Hackathon 2026](https://zyrelyx-global-ai-hackathon.devpost.com/)
 by Bernard Gamanga, solo, in Freetown.
 
-- **Live app:** `<live URL>` <!-- replace after deploy -->
+- **Live app:** https://civicpulse-ten-lilac.vercel.app
 - **Repo:** `https://github.com/Benjamin-911/civicpulse`
 - **Console demo code:** `civicpulse-demo`
 

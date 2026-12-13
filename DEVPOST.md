@@ -18,7 +18,7 @@ CivicPulse
 One report. Five agents. A civic case that does not disappear.
 
 **Live demo**
-`<live URL>` — `/api/health` must report `"persistent": true`
+https://civicpulse-ten-lilac.vercel.app — `/api/health` must report `"persistent": true`
 
 **Public repo**
 https://github.com/Benjamin-911/civicpulse

@@ -65,6 +65,10 @@ export async function POST(request: Request) {
       };
 
       try {
+        // Make sure the demo desk exists before dedupe runs. On Turso this is a
+        // no-op unless CIVICPULSE_AUTOSEED=1; on the file and in-memory stores it
+        // seeds once per instance so a first POST is compared against open cases.
+        await ensureSeeded();
         await runPipeline(toReportInput(parsed.data), {
           deadline: Date.now() + 45_000,
           onEvent: (event) => {
