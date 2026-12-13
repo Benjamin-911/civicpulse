@@ -92,7 +92,8 @@ npm run lint    # ESLint
 npm run typecheck
 npm run build
 npm run verify  # test + typecheck + production build
-npm run seed    # seed the demo desk; add -- --reset to replace it
+npm run seed    # seed the demo desk if it is empty
+npx tsx scripts/seed.ts --reset   # replace the demo data
 ```
 
 ## API
