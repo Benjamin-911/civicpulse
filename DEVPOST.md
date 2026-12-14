@@ -260,17 +260,20 @@ in progress, then resolved.
 
 ## Screenshot / gallery checklist
 
-Capture at 1280×720, all from the live URL:
+Fresh 1280×720 captures are in `screenshots/` (gitignored). Upload them in this
+order and use the caption beside each one:
 
-1. Home hero + desk snapshot (shows model and storage label).
-2. A completed trace after submitting **Burst pipe**.
-3. The dedupe step expanded, showing candidate JSON.
-4. A rejected spam case with skipped steps.
-5. Console with a case selected and the dispatch order visible.
-6. Dashboard KPIs and the seven-day chart.
-7. `/architecture` contracts table.
-
-Optional: public case page showing the linked duplicate and resident message.
+| File | Devpost caption |
+| --- | --- |
+| `01-home.png` | CivicPulse turns one plain-language report into a tracked civic case for Freetown. |
+| `02-trace-complete.png` | The five-agent trace streams live: intake, dedupe, verify, route and follow-up. |
+| `03-case.png` | Every case gets a public ID, an owning agency, a response target and a timeline. |
+| `04-duplicate.png` | Duplicate reports are linked to the original case instead of creating a second dispatch. |
+| `05-rejected.png` | Spam is rejected at verification; the remaining steps are recorded as skipped. |
+| `06-console.png` | The agency console shows the dispatch order, the full trace and status actions. |
+| `07-dashboard.png` | The dashboard reads the same rows: volume, backlog, response targets and duplicates. |
+| `08-architecture.png` | Five typed agents, one deterministic fallback each, and a model that is never the only path. |
+| `09-phone.png` | Built for a cheap Android on 2G: no account, no install, no images, no webfonts. |
 
 ## Pre-submit checklist
 
