@@ -24,7 +24,8 @@ https://civicpulse-ten-lilac.vercel.app — `/api/health` must report `"persiste
 https://github.com/Benjamin-911/civicpulse
 
 **Video**
-`screenshots/walkthrough/civicpulse-walkthrough-final.webm` (2:35, captioned, voiceover) — upload to YouTube as Unlisted and paste the URL here. Script below.
+https://youtu.be/2bXHh73_wVU (2:36, captioned, with voiceover, Unlisted).
+Source file: `screenshots/walkthrough/civicpulse-walkthrough-final.webm`. Script below.
 
 **Built with**
 Next.js, React, TypeScript, Tailwind CSS, Gemini Flash Lite, libSQL, Turso,
@@ -169,11 +170,10 @@ output of the code being judged.
 
 ## Technical walkthrough video (2–3 minutes)
 
-**Recorded version:** `screenshots/walkthrough/civicpulse-walkthrough-final.webm`
-(2:35, 1280×720, captioned, with voiceover). It drives the real app: a live
-trace, a linked duplicate, a rejected spam case, the console note/status flow,
-the dashboard and the architecture page. Upload it to YouTube as **Unlisted**
-and paste the link into Devpost.
+**Recorded version:** https://youtu.be/2bXHh73_wVU — 2:36, 1280×720, captioned,
+with voiceover. It drives the real app: a live trace, a linked duplicate, a
+rejected spam case, the console note/status flow, the dashboard and the
+architecture page.
 
 ### What the narration says
 
@@ -270,8 +270,8 @@ order and use the caption beside each one:
 - [x] Home, `/console`, `/dashboard`, `/architecture`, one `/reports/CP-xxxxxx`
       all load on the live URL.
 - [x] Console sign-in works; status and note actions persist in Turso.
-- [ ] Video is 2–3 minutes, public/unlisted, and plays without login.
-      (Recorded: 2:35 with voiceover. Upload
-      `screenshots/walkthrough/civicpulse-walkthrough-final.webm`.)
+- [x] Video is 2–3 minutes, public/unlisted, and plays without login.
+      **https://youtu.be/2bXHh73_wVU** — 2:36, Unlisted, oEmbed confirms it is
+      reachable without an account.
 - [ ] Devpost gallery captions are sentences, not filenames.
 - [x] Anchor remains live and untouched throughout judging.

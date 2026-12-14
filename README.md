@@ -14,6 +14,7 @@ by Bernard Gamanga, solo, in Freetown.
 
 - **Live app:** https://civicpulse-ten-lilac.vercel.app
 - **Repo:** `https://github.com/Benjamin-911/civicpulse`
+- **Walkthrough (2:36):** https://youtu.be/2bXHh73_wVU
 - **Console demo code:** `civicpulse-demo`
 
 ## Why this exists
