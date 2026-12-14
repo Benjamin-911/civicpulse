@@ -24,7 +24,7 @@ https://civicpulse-ten-lilac.vercel.app — `/api/health` must report `"persiste
 https://github.com/Benjamin-911/civicpulse
 
 **Video**
-`<YouTube or Loom URL>` — 2–3 minutes, script below
+`screenshots/walkthrough/civicpulse-walkthrough.webm` (2:27, captioned) — upload to YouTube as Unlisted and paste the URL here. Script below.
 
 **Built with**
 Next.js, React, TypeScript, Tailwind CSS, Gemini Flash Lite, libSQL, Turso,
@@ -137,8 +137,8 @@ output of the code being judged.
   rejects spam and asks for missing detail.
 - 24 pure-logic and agent checks (`npm test`), plus TypeScript, ESLint and a
   production build in `npm run verify`.
-- No contact PII or internal IDs in any browser-facing response — verified
-  against the rendered pages, not just the types.
+- No contact PII or internal report IDs in any browser-facing response — verified
+  against the rendered pages and the live API, not just the types.
 
 ## What I learned
 
@@ -168,6 +168,14 @@ output of the code being judged.
 ---
 
 ## Technical walkthrough video (2–3 minutes)
+
+**Recorded version:** `screenshots/walkthrough/civicpulse-walkthrough.webm`
+(2:27, 1280×720, captioned, no voice). It drives the real app: a live trace,
+a linked duplicate, a rejected spam case, the console note/status flow, the
+dashboard and the architecture page. Upload it to YouTube as **Unlisted** and
+paste the link into Devpost.
+
+The narration below is the spoken script if you ever re-record with a voice.
 
 Record at 1280×720 or larger. Close notifications. Use the live deployment, not
 localhost. Keep the cursor still and let the trace finish before talking over it.
@@ -266,14 +274,16 @@ Optional: public case page showing the linked duplicate and resident message.
 
 ## Pre-submit checklist
 
-- [ ] Repo is public and MIT licensed.
-- [ ] `README.md` live URL replaced.
-- [ ] Vercel env: `GEMINI_API_KEY`, `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`,
-      `NEXT_PUBLIC_SITE_URL`, optional `CONSOLE_CODE`.
-- [ ] `/api/health` shows `"persistent": true`.
-- [ ] Home, `/console`, `/dashboard`, `/architecture`, one `/reports/CP-xxxxxx`
+- [x] Repo is public and MIT licensed.
+- [x] `README.md` live URL replaced.
+- [x] Vercel env: `GEMINI_API_KEY`, `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`,
+      `NEXT_PUBLIC_SITE_URL` (leave `CONSOLE_CODE` unset so judges see the demo
+      code on the sign-in page).
+- [x] `/api/health` shows `"persistent": true` (Turso, 13 cases).
+- [x] Home, `/console`, `/dashboard`, `/architecture`, one `/reports/CP-xxxxxx`
       all load on the live URL.
-- [ ] Console sign-in works; status and note actions work.
+- [x] Console sign-in works; status and note actions persist in Turso.
 - [ ] Video is 2–3 minutes, public/unlisted, and plays without login.
+      (Recorded: 2:27. Upload `screenshots/walkthrough/civicpulse-walkthrough.webm`.)
 - [ ] Devpost gallery captions are sentences, not filenames.
-- [ ] Anchor remains live and untouched throughout judging.
+- [x] Anchor remains live and untouched throughout judging.
