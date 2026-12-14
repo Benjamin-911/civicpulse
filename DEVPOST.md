@@ -24,7 +24,7 @@ https://civicpulse-ten-lilac.vercel.app — `/api/health` must report `"persiste
 https://github.com/Benjamin-911/civicpulse
 
 **Video**
-`screenshots/walkthrough/civicpulse-walkthrough.webm` (2:27, captioned) — upload to YouTube as Unlisted and paste the URL here. Script below.
+`screenshots/walkthrough/civicpulse-walkthrough-final.webm` (2:35, captioned, voiceover) — upload to YouTube as Unlisted and paste the URL here. Script below.
 
 **Built with**
 Next.js, React, TypeScript, Tailwind CSS, Gemini Flash Lite, libSQL, Turso,
@@ -169,92 +169,76 @@ output of the code being judged.
 
 ## Technical walkthrough video (2–3 minutes)
 
-**Recorded version:** `screenshots/walkthrough/civicpulse-walkthrough.webm`
-(2:27, 1280×720, captioned, no voice). It drives the real app: a live trace,
-a linked duplicate, a rejected spam case, the console note/status flow, the
-dashboard and the architecture page. Upload it to YouTube as **Unlisted** and
-paste the link into Devpost.
+**Recorded version:** `screenshots/walkthrough/civicpulse-walkthrough-final.webm`
+(2:35, 1280×720, captioned, with voiceover). It drives the real app: a live
+trace, a linked duplicate, a rejected spam case, the console note/status flow,
+the dashboard and the architecture page. Upload it to YouTube as **Unlisted**
+and paste the link into Devpost.
 
-The narration below is the spoken script if you ever re-record with a voice.
+### What the narration says
 
-Record at 1280×720 or larger. Close notifications. Use the live deployment, not
-localhost. Keep the cursor still and let the trace finish before talking over it.
+### 0:03–0:32 · The problem, and the smallest honest fix
 
-### 0:00–0:20 — The problem
+**Screen:** title card, then the home page.
 
-**Screen:** live home page.
+> "In Freetown, a complaint usually goes into a phone call or a WhatsApp group.
+> It gets no owner, no clock and no public record. So the same burst pipe is
+> reported five times, and nobody knows what happened. CivicPulse turns one
+> plain message into a routed, tracked case: every report gets an ID and a clock,
+> and a human stays in the loop."
 
-> "In Freetown, a civic report usually goes into a phone call or a WhatsApp
-> group. It gets no owner, no clock and no public record, so the same burst pipe
-> is reported five times and nobody knows what happened. CivicPulse turns one
-> message into a routed, tracked case."
+### 0:32–0:59 · One report, five agents
 
-### 0:20–0:55 — Live trace
+**Screen:** the report form, then the trace streaming step by step.
 
-**Screen:** press **Burst pipe**, submit.
+> "I paste one report and send it. These five steps stream from the server as
+> each agent finishes — not staged afterwards. Intake classifies it and strips
+> the phone number. Dedupe checks open cases. Verify accepts it. Route picks the
+> Waste and Sanitation desk and writes a work order. Follow-up sets the response
+> target and writes the resident a message."
 
-> "I submit one report. Watch the trace: these are real events streamed as
-> newline-delimited JSON, not an animation. Intake classifies it as water and
-> critical urgency, and strips the phone number out of the text. Dedupe checks
-> sixty open cases. Verify accepts it. Route picks Guma Valley Water Company and
-> writes a dispatch order. Follow-up sets an 18-hour response target and writes
-> the resident a message."
+### 0:59–1:19 · The case file, then the duplicate
 
-**Screen:** expand the dedupe step's JSON.
+**Screen:** the new public case page, then the linked duplicate.
 
-> "Every step stores its input, output, confidence, duration and model, so the
-> decision is auditable."
+> "Every case gets a public ID, an owning agency, a response target and a full
+> timeline. This is the duplicate: dedupe linked it to the original, so the
+> agency is not asked twice — but the resident still gets their own ID and a
+> visible history."
 
-### 0:55–1:20 — Duplicate and rejection
+### 1:19–1:35 · Spam stops at verification
 
-**Screen:** submit the same example again.
+**Screen:** the rejected submission with its skipped steps.
 
-> "Same report again. Dedupe links it to the first case, routing is skipped, and
-> no second work order is created. The resident still gets a case ID and a link."
+> "Spam stops at verification. Routing and follow-up are recorded as skipped, not
+> silently faked — the trace explains exactly why the pipeline stopped, and
+> nothing is dispatched."
 
-**Screen:** submit the spam example.
+### 1:35–1:52 · The agency console
 
-> "Spam gets rejected at verification, and the remaining steps are recorded as
-> skipped. The pipeline stops honestly instead of pretending it dispatched
-> something."
+**Screen:** sign in with `civicpulse-demo`, read a case, add a note, start work.
 
-### 1:20–1:50 — Console and dashboard
+> "This is the human side. The desk signs in with the demo code, reads the
+> dispatch order and the full trace, then leaves a note and moves the case
+> forward. The model never closes a case on its own — people decide."
 
-**Screen:** sign in with `civicpulse-demo`, open a case, add a note, mark
-in progress, then resolved.
+### 1:52–2:18 · Dashboard and architecture
 
-> "This is the human side. The console shows the dispatch order and the full
-> trace. The desk starts work, leaves a note, and closes the case. That writes to
-> the same event table the public page reads, so the resident timeline updates
-> immediately. The dashboard is the same rows from a different angle: intake,
-> status mix, desk load, median route time."
+**Screen:** `/dashboard`, then `/architecture`.
 
-### 1:50–2:25 — Architecture and failure
+> "The dashboard reads the same rows differently: volume, backlog, response
+> targets, duplicates. Under the hood, five narrow agents, each with a typed
+> contract and a deterministic fallback. Gemini adds judgment — if a call fails,
+> the rules still route the case. It runs on Turso, with honest persistence
+> reporting."
 
-**Screen:** `/architecture`, then `/api/health`.
+### 2:18–2:35 · Close
 
-> "Five agents, five typed contracts, one deterministic path each. Gemini is
-> called with a JSON schema, a nine-second timeout and one retry, and every
-> response is validated with Zod. If the key is missing, the model times out or
-> the JSON is bad, the agent falls back and the step says so — the case still
-> reaches a desk. Contact details are stripped at intake and again in the public
-> serialiser. Storage is libSQL: SQLite locally, Turso in production; health
-> reports whether the store is persistent, so the demo never fakes it."
+**Screen:** closing card with the live URL and repo.
 
-### 2:25–2:45 — Why it matters
-
-**Screen:** public case page.
-
-> "It is built for a cheap Android on a slow connection: no account, no app
-> install, no webfonts, no images. Twenty-four logic tests, a strict typecheck and
-> a production build all pass. Next is Krio intake and real agency integrations."
-
-### 2:45–3:00 — Close
-
-**Screen:** home page.
-
-> "CivicPulse: one report, five agents, and a case that does not disappear.
-> Thank you."
+> "Built for a cheap Android on a slow connection: no account, no install, no
+> webfonts, no images. One report, five agents, and a case that does not
+> disappear."
 
 ---
 
@@ -287,6 +271,7 @@ order and use the caption beside each one:
       all load on the live URL.
 - [x] Console sign-in works; status and note actions persist in Turso.
 - [ ] Video is 2–3 minutes, public/unlisted, and plays without login.
-      (Recorded: 2:27. Upload `screenshots/walkthrough/civicpulse-walkthrough.webm`.)
+      (Recorded: 2:35 with voiceover. Upload
+      `screenshots/walkthrough/civicpulse-walkthrough-final.webm`.)
 - [ ] Devpost gallery captions are sentences, not filenames.
 - [x] Anchor remains live and untouched throughout judging.
