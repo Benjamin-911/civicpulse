@@ -116,12 +116,12 @@ export default async function HomePage() {
             <div className="card relative overflow-hidden">
               <div className="flex items-center justify-between gap-2 border-b border-line bg-surface-2 px-4 py-3">
                 <p className="eyebrow">Desk snapshot</p>
-                <p className="flex items-center gap-1.5 text-[11px] font-semibold text-ok">
+                <p className="flex items-center gap-1.5 text-[11px] font-semibold text-warn">
                   <span
                     aria-hidden="true"
-                    className="h-1.5 w-1.5 animate-pulse rounded-full bg-ok"
+                    className="h-1.5 w-1.5 rounded-full bg-warn"
                   />
-                  Live
+                  Demo data
                 </p>
               </div>
 
@@ -149,6 +149,10 @@ export default async function HomePage() {
                   <span className="font-semibold text-ink-soft">Storage:</span>{" "}
                   {STORAGE_LABEL[storageMode()]}
                   {persistent ? "" : " · resets on a cold start"}
+                </p>
+                <p>
+                  Seeded demo cases produced by the real pipeline — not live
+                  citizen traffic.
                 </p>
               </div>
             </div>
